@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Electron: Main",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron-vite",
+      "runtimeArgs": ["dev"],
+      "console": "integratedTerminal",
+      "sourceMaps": true,
+      "outFiles": [
+        "${workspaceFolder}/out/main/**/*.js",
+        "${workspaceFolder}/out/preload/**/*.js"
+      ]
+    },
+    {
+      "name": "Vue: Renderer",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "timeout": 30000,
+      "webRoot": "${workspaceFolder}/src/renderer/src",
+      "sourceMapPathOverrides": {
+        "@renderer/*": "${workspaceFolder}/src/renderer/src/*",
+        "/@renderer/*": "${workspaceFolder}/src/renderer/src/*",
+        "/src/*": "${workspaceFolder}/src/renderer/src/*",
+        "webpack:///src/*": "${workspaceFolder}/src/renderer/src/*"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug Electron + Vue",
+      "configurations": ["Electron: Main", "Vue: Renderer"],
+      "stopAll": true
+    }
+  ]
+}
